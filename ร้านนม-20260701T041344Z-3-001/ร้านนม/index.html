@@ -47,6 +47,18 @@
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Kanit', sans-serif;
     }
+    @keyframes marquee-ltr {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .animate-marquee-ltr {
+      display: flex;
+      width: max-content;
+      animation: marquee-ltr 30s linear infinite;
+    }
+    .animate-marquee-ltr:hover {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="bg-cafe-50 text-cafe-900 selection:bg-cafe-200 selection:text-cafe-900">
@@ -135,71 +147,102 @@
   </section>
 
   <!-- Vibe & Atmosphere Section -->
-  <section id="vibe" class="py-20 sm:py-28 bg-cafe-50 border-b border-cafe-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="vibe" class="py-20 sm:py-28 bg-cafe-50 border-b border-cafe-100 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
       
       <!-- Section Title -->
-      <div class="text-center max-w-2xl mx-auto mb-16">
+      <div>
         <span class="text-cafe-500 font-semibold tracking-wider uppercase text-sm block mb-2">Our Atmosphere</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-cafe-900 font-kanit mb-4">แวะมานั่งชิลที่ "เปรม นมสด"</h2>
         <div class="h-1 w-16 bg-cafe-500 mx-auto rounded-full mb-6"></div>
-        <p class="text-cafe-500/80 font-light">
+        <p class="text-cafe-500/80 font-light max-w-2xl mx-auto">
           สัมผัสบรรยากาศร้านนมสุดอบอุ่น สไตล์เป็นกันเอง เหมาะสำหรับการนั่งพูดคุยสังสรรค์ พักผ่อนหย่อนใจ หรือพาครอบครัวมาทานของอร่อยร่วมกัน
         </p>
       </div>
+    </div>
 
-      <!-- Atmosphere Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Infinite Auto-scrolling Ribbon (Edge-to-Edge) -->
+    <div class="relative w-full overflow-hidden py-4">
+      <div class="animate-marquee-ltr flex space-x-6">
         
-        <!-- Image 1 (Large / Featured) -->
-        <div class="group relative overflow-hidden rounded-2xl shadow-md lg:col-span-2 lg:row-span-2 aspect-[4/3] lg:aspect-auto min-h-[300px]">
-          <img src="บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg" alt="บรรยากาศหน้าร้านเปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <div>
-              <span class="bg-cafe-200 text-cafe-900 text-xs font-semibold px-2.5 py-1 rounded-md mb-2 inline-block">หน้าร้านแสนอบอุ่น</span>
-              <h3 class="text-white text-xl font-bold">มุมต้อนรับลูกค้าที่แสนเป็นกันเอง</h3>
-            </div>
+        <!-- Slide 1 -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">หน้าร้านแสนอบอุ่น</h3>
           </div>
         </div>
 
-        <!-- Image 2 -->
-        <div class="group relative overflow-hidden rounded-2xl shadow-md aspect-[4/3]">
-          <img src="บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg" alt="บรรยากาศโต๊ะนั่งในร้าน" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <div>
-              <h3 class="text-white text-base font-semibold">บรรยากาศโต๊ะนั่งชิลยามเย็น</h3>
-            </div>
+        <!-- Slide 2 -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">มุมนั่งชิลยามเย็น</h3>
           </div>
         </div>
 
-        <!-- Image 3 -->
-        <div class="group relative overflow-hidden rounded-2xl shadow-md aspect-[4/3]">
-          <img src="บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg" alt="มุมถ่ายรูปชิลๆ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <div>
-              <h3 class="text-white text-base font-semibold">มุมกระจกถ่ายรูปเช็คอินสุดเก๋</h3>
-            </div>
+        <!-- Slide 3 -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">กระจกเช็คอินถ่ายภาพ</h3>
           </div>
         </div>
 
-        <!-- Image 4 -->
-        <div class="group relative overflow-hidden rounded-2xl shadow-md aspect-[4/3] lg:col-span-2">
-          <img src="บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg" alt="เคาน์เตอร์สั่งน้ำและขนมปัง" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <div>
-              <span class="bg-cafe-200 text-cafe-900 text-xs font-semibold px-2.5 py-1 rounded-md mb-2 inline-block">เคาน์เตอร์บาร์</span>
-              <h3 class="text-white text-lg font-bold">สั่งออเดอร์นมสดร้อนๆ และขนมปังหอมกรุ่นได้ตรงนี้เลย</h3>
-            </div>
+        <!-- Slide 4 -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">เคาน์เตอร์สั่งอาหาร</h3>
           </div>
         </div>
 
-        <!-- Image 5 -->
-        <div class="group relative overflow-hidden rounded-2xl shadow-md aspect-[4/3]">
-          <img src="บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="บรรยากาศแสงไฟยามค่ำคืน" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <div>
-              <h3 class="text-white text-base font-semibold">บรรยากาศแสงไฟนวลตา ยินดีต้อนรับทุกค่ำคืน</h3>
-            </div>
+        <!-- Slide 5 -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">โคมไฟหน้าร้านแสนนวลตา</h3>
+          </div>
+        </div>
+
+        <!-- REPEAT FOR SEAMLESS INFINITE LOOP -->
+        <!-- Slide 1 Repeat -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">หน้าร้านแสนอบอุ่น</h3>
+          </div>
+        </div>
+
+        <!-- Slide 2 Repeat -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">มุมนั่งชิลยามเย็น</h3>
+          </div>
+        </div>
+
+        <!-- Slide 3 Repeat -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">กระจกเช็คอินถ่ายภาพ</h3>
+          </div>
+        </div>
+
+        <!-- Slide 4 Repeat -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">เคาน์เตอร์สั่งอาหาร</h3>
+          </div>
+        </div>
+
+        <!-- Slide 5 Repeat -->
+        <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
+          <img src="บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <h3 class="text-white text-sm font-semibold font-prompt">โคมไฟหน้าร้านแสนนวลตา</h3>
           </div>
         </div>
 
