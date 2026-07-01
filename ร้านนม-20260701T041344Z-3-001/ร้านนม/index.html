@@ -59,6 +59,13 @@
     .animate-marquee-ltr:hover {
       animation-play-state: paused;
     }
+    /* Language Selection Styles */
+    :not(.lang-en-active) [lang="en"] {
+      display: none !important;
+    }
+    .lang-en-active [lang="th"] {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="bg-cafe-50 text-cafe-900 selection:bg-cafe-200 selection:text-cafe-900">
@@ -72,23 +79,49 @@
         <a href="#" class="flex items-center space-x-3 group">
           <img src="logo.png" alt="เปรม นมสด Logo" class="h-14 w-14 rounded-full object-cover border-2 border-cafe-300 shadow-sm group-hover:scale-105 transition-transform duration-300">
           <span class="text-2xl font-bold text-cafe-900 tracking-wide font-kanit group-hover:text-cafe-800 transition-colors">
-            เปรม <span class="text-cafe-500 font-medium">นมสด</span>
+            <span lang="th">เปรม <span class="text-cafe-500 font-medium">นมสด</span></span>
+            <span lang="en">Prem <span class="text-cafe-500 font-medium">Nomsod</span></span>
           </span>
         </a>
 
         <!-- Desktop Navigation -->
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="#hero" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">หน้าแรก</a>
-          <a href="#vibe" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">บรรยากาศร้าน</a>
-          <a href="#menu" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">เมนูแนะนำ</a>
-          <a href="#contact" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">ติดต่อเรา</a>
-          <a href="#menu" class="bg-cafe-800 hover:bg-cafe-900 text-white font-medium px-6 py-2.5 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
-            สั่งเลย <i class="fa-solid fa-mug-hot ml-1.5"></i>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#hero" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">
+            <span lang="th">หน้าแรก</span>
+            <span lang="en">Home</span>
+          </a>
+          <a href="#vibe" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">
+            <span lang="th">บรรยากาศร้าน</span>
+            <span lang="en">Atmosphere</span>
+          </a>
+          <a href="#menu" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">
+            <span lang="th">เมนูแนะนำ</span>
+            <span lang="en">Menu</span>
+          </a>
+          <a href="#contact" class="text-cafe-800 hover:text-cafe-500 font-medium transition-colors">
+            <span lang="th">ติดต่อเรา</span>
+            <span lang="en">Contact</span>
+          </a>
+          
+          <!-- Language Switcher (Desktop) -->
+          <div class="flex items-center space-x-1 bg-cafe-100 p-0.5 rounded-full border border-cafe-200 text-[10px] font-semibold">
+            <button id="lang-btn-th" class="px-2 py-0.5 rounded-full transition-all duration-200 bg-cafe-500 text-white shadow-sm">TH</button>
+            <button id="lang-btn-en" class="px-2 py-0.5 rounded-full transition-all duration-200 text-cafe-600 hover:text-cafe-900">EN</button>
+          </div>
+
+          <a href="#menu" class="bg-cafe-800 hover:bg-cafe-900 text-white font-medium px-5 py-2 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all text-xs">
+            <span lang="th">สั่งเลย <i class="fa-solid fa-mug-hot ml-1"></i></span>
+            <span lang="en">Order Now <i class="fa-solid fa-mug-hot ml-1"></i></span>
           </a>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <div class="flex md:hidden">
+        <!-- Mobile Header Actions -->
+        <div class="flex md:hidden items-center space-x-3">
+          <!-- Language Switcher (Mobile) -->
+          <div class="flex items-center space-x-1 bg-cafe-100 p-0.5 rounded-full border border-cafe-200 text-[10px] font-semibold">
+            <button id="lang-btn-mobile-th" class="px-2 py-0.5 rounded-full transition-all duration-200 bg-cafe-500 text-white shadow-sm">TH</button>
+            <button id="lang-btn-mobile-en" class="px-2 py-0.5 rounded-full transition-all duration-200 text-cafe-600 hover:text-cafe-900">EN</button>
+          </div>
           <button id="mobile-menu-btn" type="button" class="text-cafe-900 hover:text-cafe-500 focus:outline-none p-2 rounded-lg transition-colors" aria-label="Toggle navigation">
             <i class="fa-solid fa-bars text-2xl"></i>
           </button>
@@ -99,12 +132,25 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-cafe-50 border-t border-cafe-200 shadow-lg absolute w-full left-0 transition-all duration-300">
       <div class="px-4 pt-2 pb-6 space-y-3 font-medium">
-        <a href="#hero" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">หน้าแรก</a>
-        <a href="#vibe" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">บรรยากาศร้าน</a>
-        <a href="#menu" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">เมนูแนะนำ</a>
-        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">ติดต่อเรา</a>
+        <a href="#hero" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">
+          <span lang="th">หน้าแรก</span>
+          <span lang="en">Home</span>
+        </a>
+        <a href="#vibe" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">
+          <span lang="th">บรรยากาศร้าน</span>
+          <span lang="en">Atmosphere</span>
+        </a>
+        <a href="#menu" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">
+          <span lang="th">เมนูแนะนำ</span>
+          <span lang="en">Menu</span>
+        </a>
+        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-cafe-800 hover:bg-cafe-100 hover:text-cafe-500 transition-all">
+          <span lang="th">ติดต่อเรา</span>
+          <span lang="en">Contact</span>
+        </a>
         <a href="#menu" class="block text-center bg-cafe-800 text-white px-4 py-3 rounded-lg shadow-md hover:bg-cafe-900 transition-all">
-          สั่งเลย <i class="fa-solid fa-mug-hot ml-1.5"></i>
+          <span lang="th">สั่งเลย <i class="fa-solid fa-mug-hot ml-1.5"></i></span>
+          <span lang="en">Order Now <i class="fa-solid fa-mug-hot ml-1.5"></i></span>
         </a>
       </div>
     </div>
@@ -118,21 +164,30 @@
     <!-- Hero Content -->
     <div class="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
       <span class="inline-block bg-white/20 backdrop-blur-md text-cafe-100 text-sm font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6 border border-white/10 animate-pulse">
-        🥛 นมสดแท้ 100% สดใหม่ทุกวัน
+        <span lang="th">🥛 นมสดแท้ 100% สดใหม่ทุกวัน</span>
+        <span lang="en">🥛 100% Fresh Milk Daily</span>
       </span>
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight drop-shadow-lg font-kanit">
-        เปรม นมสด <br>
-        <span class="text-cafe-200 text-3xl sm:text-4xl md:text-5xl font-medium">หอม หวาน มัน สดชื่นทุกแก้ว</span>
+        <span lang="th">เปรม นมสด</span>
+        <span lang="en">Prem Nomsod</span>
+        <br>
+        <span class="text-cafe-200 text-3xl sm:text-4xl md:text-5xl font-medium">
+          <span lang="th">หอม หวาน มัน สดชื่นทุกแก้ว</span>
+          <span lang="en">Rich, Sweet & Refreshing in Every Cup</span>
+        </span>
       </h1>
       <p class="text-lg sm:text-xl text-cafe-100/90 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-        จุดแวะพักเติมความสุข กับนมสดต้มใหม่หอมกรุ่น ขนมปังปิ้งเตาถ่านกรอบนอกนุ่มใน และเมนูดับร้อนสุดฟินที่ใครกินก็ต้องเปรม!
+        <span lang="th">จุดแวะพักเติมความสุข กับนมสดต้มใหม่หอมกรุ่น ขนมปังปิ้งเตาถ่านกรอบนอกนุ่มใน และเมนูดับร้อนสุดฟินที่ใครกินก็ต้องเปรม!</span>
+        <span lang="en">A perfect stop for happiness with freshly boiled milk, charcoal-toasted bread crispy outside and soft inside, and delicious refreshing menus that make everyone happy!</span>
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#menu" class="w-full sm:w-auto bg-cafe-200 hover:bg-cafe-300 text-cafe-900 font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-center">
-          ดูเมนูแนะนำ <i class="fa-solid fa-circle-chevron-down ml-2"></i>
+          <span lang="th">ดูเมนูแนะนำ <i class="fa-solid fa-circle-chevron-down ml-2"></i></span>
+          <span lang="en">View Signature Menu <i class="fa-solid fa-circle-chevron-down ml-2"></i></span>
         </a>
         <a href="#contact" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-full border border-white/20 backdrop-blur-sm hover:-translate-y-0.5 transition-all text-center">
-          แผนที่ร้าน & ติดต่อ <i class="fa-solid fa-map-location-dot ml-2"></i>
+          <span lang="th">แผนที่ร้าน & ติดต่อ <i class="fa-solid fa-map-location-dot ml-2"></i></span>
+          <span lang="en">Map & Contact <i class="fa-solid fa-map-location-dot ml-2"></i></span>
         </a>
       </div>
     </div>
@@ -140,7 +195,8 @@
     <!-- Scroll Indicator -->
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/60 animate-bounce hidden sm:block">
       <a href="#vibe" class="flex flex-col items-center text-sm font-light tracking-wider hover:text-white transition-colors">
-        เลื่อนลงด้านล่าง
+        <span lang="th">เลื่อนลงด้านล่าง</span>
+        <span lang="en">Scroll Down</span>
         <i class="fa-solid fa-angles-down mt-2 text-lg"></i>
       </a>
     </div>
@@ -153,10 +209,14 @@
       <!-- Section Title -->
       <div>
         <span class="text-cafe-500 font-semibold tracking-wider uppercase text-sm block mb-2">Our Atmosphere</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-cafe-900 font-kanit mb-4">แวะมานั่งชิลที่ "เปรม นมสด"</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold text-cafe-900 font-kanit mb-4">
+          <span lang="th">แวะมานั่งชิลที่ "เปรม นมสด"</span>
+          <span lang="en">Come Chill at "Prem Nomsod"</span>
+        </h2>
         <div class="h-1 w-16 bg-cafe-500 mx-auto rounded-full mb-6"></div>
         <p class="text-cafe-500/80 font-light max-w-2xl mx-auto">
-          สัมผัสบรรยากาศร้านนมสุดอบอุ่น สไตล์เป็นกันเอง เหมาะสำหรับการนั่งพูดคุยสังสรรค์ พักผ่อนหย่อนใจ หรือพาครอบครัวมาทานของอร่อยร่วมกัน
+          <span lang="th">สัมผัสบรรยากาศร้านนมสุดอบอุ่น สไตล์เป็นกันเอง เหมาะสำหรับการนั่งพูดคุยสังสรรค์ พักผ่อนหย่อนใจ หรือพาครอบครัวมาทานของอร่อยร่วมกัน</span>
+          <span lang="en">Experience our warm, cozy milk cafe. Perfect for chatting, relaxing, or enjoying delicious food with your family.</span>
         </p>
       </div>
     </div>
@@ -169,7 +229,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">หน้าร้านแสนอบอุ่น</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">หน้าร้านแสนอบอุ่น</span>
+              <span lang="en">Warm Shop Front</span>
+            </h3>
           </div>
         </div>
 
@@ -177,7 +240,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">มุมนั่งชิลยามเย็น</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">มุมนั่งชิลยามเย็น</span>
+              <span lang="en">Cozy Evening Corner</span>
+            </h3>
           </div>
         </div>
 
@@ -185,7 +251,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">กระจกเช็คอินถ่ายภาพ</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">กระจกเช็คอินถ่ายภาพ</span>
+              <span lang="en">Mirror Check-in Spot</span>
+            </h3>
           </div>
         </div>
 
@@ -193,7 +262,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">เคาน์เตอร์สั่งอาหาร</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">เคาน์เตอร์สั่งอาหาร</span>
+              <span lang="en">Order Counter</span>
+            </h3>
           </div>
         </div>
 
@@ -201,7 +273,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">โคมไฟหน้าร้านแสนนวลตา</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">โคมไฟหน้าร้านแสนนวลตา</span>
+              <span lang="en">Soothing Lantern Lights</span>
+            </h3>
           </div>
         </div>
 
@@ -210,7 +285,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">หน้าร้านแสนอบอุ่น</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">หน้าร้านแสนอบอุ่น</span>
+              <span lang="en">Warm Shop Front</span>
+            </h3>
           </div>
         </div>
 
@@ -218,7 +296,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">มุมนั่งชิลยามเย็น</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">มุมนั่งชิลยามเย็น</span>
+              <span lang="en">Cozy Evening Corner</span>
+            </h3>
           </div>
         </div>
 
@@ -226,7 +307,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">กระจกเช็คอินถ่ายภาพ</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">กระจกเช็คอินถ่ายภาพ</span>
+              <span lang="en">Mirror Check-in Spot</span>
+            </h3>
           </div>
         </div>
 
@@ -234,7 +318,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">เคาน์เตอร์สั่งอาหาร</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">เคาน์เตอร์สั่งอาหาร</span>
+              <span lang="en">Order Counter</span>
+            </h3>
           </div>
         </div>
 
@@ -242,7 +329,10 @@
         <div class="flex-shrink-0 w-[280px] sm:w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-md group relative">
           <img src="บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="บรรยากาศร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-cafe-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <h3 class="text-white text-sm font-semibold font-prompt">โคมไฟหน้าร้านแสนนวลตา</h3>
+            <h3 class="text-white text-sm font-semibold font-prompt">
+              <span lang="th">โคมไฟหน้าร้านแสนนวลตา</span>
+              <span lang="en">Soothing Lantern Lights</span>
+            </h3>
           </div>
         </div>
 
@@ -257,10 +347,14 @@
       <!-- Section Title -->
       <div class="text-center max-w-2xl mx-auto mb-16">
         <span class="text-cafe-500 font-semibold tracking-wider uppercase text-sm block mb-2">Our Signatures</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-cafe-900 font-kanit mb-4">เมนูแนะนำที่ห้ามพลาด!</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold text-cafe-900 font-kanit mb-4">
+          <span lang="th">เมนูแนะนำที่ห้ามพลาด!</span>
+          <span lang="en">Must-Try Signature Menus!</span>
+        </h2>
         <div class="h-1 w-16 bg-cafe-500 mx-auto rounded-full mb-6"></div>
         <p class="text-cafe-500/80 font-light">
-          ทุกเมนูปรุงด้วยความใส่ใจ ใช้ของสดใหม่และนมสดแท้ 100% ขนมปังปิ้งเตาถ่านที่หอมโดดเด่นไม่เหมือนใคร
+          <span lang="th">ทุกเมนูปรุงด้วยความใส่ใจ ใช้ของสดใหม่และนมสดแท้ 100% ขนมปังปิ้งเตาถ่านที่หอมโดดเด่นไม่เหมือนใคร</span>
+          <span lang="en">Every item is prepared with care, using fresh ingredients, 100% real milk, and uniquely aromatic charcoal-grilled toast.</span>
         </p>
       </div>
 
@@ -293,19 +387,32 @@
         <div class="bg-cafe-50 rounded-3xl shadow-sm border border-cafe-200 overflow-hidden group hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
           <div class="overflow-hidden aspect-[4/3] relative">
             <img src="เมนูร้าน/493540617_2527023530970327_8570458719034524791_n.jpg" alt="ปังปิ้งเนยนมโอวัลตินภูเขาไฟ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-4 right-4 bg-red-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md uppercase tracking-wider">Must Try ⭐</span>
+            <span class="absolute top-4 right-4 bg-red-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md uppercase tracking-wider">
+              <span lang="th">แนะนำ ⭐</span>
+              <span lang="en">Recommend ⭐</span>
+            </span>
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="text-xl font-bold text-cafe-900 font-kanit">ปังปิ้งเนยนมโอวัลติน</h3>
+              <h3 class="text-xl font-bold text-cafe-900 font-kanit">
+                <span lang="th">ปังปิ้งเนยนมโอวัลติน</span>
+                <span lang="en">Ovaltine Butter Toast</span>
+              </h3>
               <span class="text-xl font-bold text-cafe-800">35.-</span>
             </div>
             <p class="text-cafe-500 text-sm font-light leading-relaxed mb-6">
-              ขนมปังปิ้งเตาถ่านทาเนยราดนมข้นหวาน โรยผงโอวัลตินภูเขาไฟเน้นๆ หอมหวานมันอร่อยลงตัวในทุกคำ
+              <span lang="th">ขนมปังปิ้งเตาถ่านทาเนยราดนมข้นหวาน โรยผงโอวัลตินภูเขาไฟเน้นๆ หอมหวานมันอร่อยลงตัวในทุกคำ</span>
+              <span lang="en">Charcoal-grilled toast with butter and condensed milk, topped with rich Ovaltine volcano powder. Delicious in every bite.</span>
             </p>
             <div class="border-t border-cafe-100 pt-4 flex items-center justify-between text-xs text-cafe-500">
-              <span><i class="fa-solid fa-heart mr-1.5 text-red-400"></i>เมนูยอดฮิตอันดับ 1</span>
-              <span><i class="fa-regular fa-clock mr-1"></i> 3-5 นาที</span>
+              <span>
+                <span lang="th"><i class="fa-solid fa-heart mr-1.5 text-red-400"></i>เมนูยอดฮิตอันดับ 1</span>
+                <span lang="en"><i class="fa-solid fa-heart mr-1.5 text-red-400"></i>Best Seller No.1</span>
+              </span>
+              <span>
+                <span lang="th"><i class="fa-regular fa-clock mr-1"></i> 3-5 นาที</span>
+                <span lang="en"><i class="fa-regular fa-clock mr-1"></i> 3-5 mins</span>
+              </span>
             </div>
           </div>
         </div>
@@ -318,35 +425,55 @@
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="text-xl font-bold text-cafe-900 font-kanit">ชุดของทอดทานเล่นรวม</h3>
+              <h3 class="text-xl font-bold text-cafe-900 font-kanit">
+                <span lang="th">ชุดของทอดทานเล่นรวม</span>
+                <span lang="en">Mixed Fried Snacks Platter</span>
+              </h3>
               <span class="text-xl font-bold text-cafe-800">69.-</span>
             </div>
             <p class="text-cafe-500 text-sm font-light leading-relaxed mb-6">
-              ของทอดรวมมิตรแสนอร่อย ประกอบด้วยนักเก็ตไก่สีเหลืองทองและเกี๊ยวซ่าทอดกรอบ ทานคู่กับน้ำจิ้มสูตรเด็ด
+              <span lang="th">ของทอดรวมมิตรแสนอร่อย ประกอบด้วยนักเก็ตไก่สีเหลืองทองและเกี๊ยวซ่าทอดกรอบ ทานคู่กับน้ำจิ้มสูตรเด็ด</span>
+              <span lang="en">Delicious mixed fried snacks featuring golden chicken nuggets and crispy fried dumplings, served with signature sauce.</span>
             </p>
             <div class="border-t border-cafe-100 pt-4 flex items-center justify-between text-xs text-cafe-500">
-              <span><i class="fa-solid fa-utensils mr-1.5 text-cafe-500"></i>นักเก็ต & เกี๊ยวซ่า</span>
-              <span><i class="fa-regular fa-clock mr-1"></i> 5-7 นาที</span>
+              <span>
+                <span lang="th"><i class="fa-solid fa-utensils mr-1.5 text-cafe-500"></i>นักเก็ต & เกี๊ยวซ่า</span>
+                <span lang="en"><i class="fa-solid fa-utensils mr-1.5 text-cafe-500"></i>Nuggets & Wontons</span>
+              </span>
+              <span>
+                <span lang="th"><i class="fa-regular fa-clock mr-1"></i> 5-7 นาที</span>
+                <span lang="en"><i class="fa-regular fa-clock mr-1"></i> 5-7 mins</span>
+              </span>
             </div>
           </div>
         </div>
 
-        <!-- Card 3 (ปังปิ้งแยมส้ม) -->
+        <!-- Card 3 (ปังปิ้งเนยแยมส้ม) -->
         <div class="bg-cafe-50 rounded-3xl shadow-sm border border-cafe-200 overflow-hidden group hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
           <div class="overflow-hidden aspect-[4/3] relative">
             <img src="เมนูร้าน/492412841_2527023350970345_4918805182070823305_n.jpg" alt="ปังปิ้งเนยแยมส้ม" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="text-xl font-bold text-cafe-900 font-kanit">ปังปิ้งเนยแยมส้ม</h3>
+              <h3 class="text-xl font-bold text-cafe-900 font-kanit">
+                <span lang="th">ปังปิ้งเนยแยมส้ม</span>
+                <span lang="en">Orange Jam Butter Toast</span>
+              </h3>
               <span class="text-xl font-bold text-cafe-800">30.-</span>
             </div>
             <p class="text-cafe-500 text-sm font-light leading-relaxed mb-6">
-              ขนมปังแผ่นหนาทาเนยชุ่มฉ่ำ ปิ้งจนกรอบนอกนุ่มใน ราดแยมส้มรสเปรี้ยวอมหวาน กลิ่นส้มหอมละมุนใจ
+              <span lang="th">ขนมปังแผ่นหนาทาเนยชุ่มฉ่ำ ปิ้งจนกรอบนอกนุ่มใน ราดแยมส้มรสเปรี้ยวอมหวาน กลิ่นส้มหอมละมุนใจ</span>
+              <span lang="en">Thick sliced toast buttery and grilled to crisp outside, topped with sweet and tangy orange marmalade. Delightful flavor.</span>
             </p>
             <div class="border-t border-cafe-100 pt-4 flex items-center justify-between text-xs text-cafe-500">
-              <span><i class="fa-solid fa-cookie mr-1.5 text-amber-500"></i>เปรี้ยวหวานลงตัว</span>
-              <span><i class="fa-regular fa-clock mr-1"></i> 3-5 นาที</span>
+              <span>
+                <span lang="th"><i class="fa-solid fa-cookie mr-1.5 text-amber-500"></i>เปรี้ยวหวานลงตัว</span>
+                <span lang="en"><i class="fa-solid fa-cookie mr-1.5 text-amber-500"></i>Sweet & Tangy</span>
+              </span>
+              <span>
+                <span lang="th"><i class="fa-regular fa-clock mr-1"></i> 3-5 นาที</span>
+                <span lang="en"><i class="fa-regular fa-clock mr-1"></i> 3-5 mins</span>
+              </span>
             </div>
           </div>
         </div>
@@ -359,15 +486,25 @@
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="text-xl font-bold text-cafe-900 font-kanit">เซ็ตปังเย็นโกโก้คู่ปังปิ้ง</h3>
+              <h3 class="text-xl font-bold text-cafe-900 font-kanit">
+                <span lang="th">เซ็ตปังเย็นโกโก้คู่ปังปิ้ง</span>
+                <span lang="en">Cocoa Shaved Ice Set</span>
+              </h3>
               <span class="text-xl font-bold text-cafe-800">89.-</span>
             </div>
             <p class="text-cafe-500 text-sm font-light leading-relaxed mb-6">
-              ชุดคอมโบสุดคุ้ม! ปังเย็นโกโก้ชามโตโรยคอนเฟลกและช็อกโกแลตเวเฟอร์ คู่กับปังปิ้งเนยนมรสหวานละมุน
+              <span lang="th">ชุดคอมโบสุดคุ้ม! ปังเย็นโกโก้ชามโตโรยคอนเฟลกและช็อกโกแลตเวเฟอร์ คู่กับปังปิ้งเนยนมรสหวานละมุน</span>
+              <span lang="en">Value combo set! Jumbo cocoa shaved ice topped with cornflakes and chocolate wafers, paired with warm condensed milk toast.</span>
             </p>
             <div class="border-t border-cafe-100 pt-4 flex items-center justify-between text-xs text-cafe-500">
-              <span><i class="fa-solid fa-star mr-1.5 text-yellow-500"></i>เซ็ตคุ้มแชร์ได้ 2-3 คน</span>
-              <span><i class="fa-regular fa-clock mr-1"></i> 6-8 นาที</span>
+              <span>
+                <span lang="th"><i class="fa-solid fa-star mr-1.5 text-yellow-500"></i>เซ็ตคุ้มแชร์ได้ 2-3 คน</span>
+                <span lang="en"><i class="fa-solid fa-star mr-1.5 text-yellow-500"></i>Good for 2-3 Persons</span>
+              </span>
+              <span>
+                <span lang="th"><i class="fa-regular fa-clock mr-1"></i> 6-8 นาที</span>
+                <span lang="en"><i class="fa-regular fa-clock mr-1"></i> 6-8 mins</span>
+              </span>
             </div>
           </div>
         </div>
@@ -379,15 +516,25 @@
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="text-xl font-bold text-cafe-900 font-kanit">เฟรนช์ฟรายส์ทอดกรอบ</h3>
+              <h3 class="text-xl font-bold text-cafe-900 font-kanit">
+                <span lang="th">เฟรนช์ฟรายส์ทอดกรอบ</span>
+                <span lang="en">Crispy French Fries</span>
+              </h3>
               <span class="text-xl font-bold text-cafe-800">49.-</span>
             </div>
             <p class="text-cafe-500 text-sm font-light leading-relaxed mb-6">
-              มันฝรั่งทอดกรอบนอกนุ่มใน เสิร์ฟร้อนๆ พร้อมซอสพริก ซอสมะเขือเทศ และมายองเนส อร่อยทานเพลิน
+              <span lang="th">มันฝรั่งทอดกรอบนอกนุ่มใน เสิร์ฟร้อนๆ พร้อมซอสพริก ซอสมะเขือเทศ และมายองเนส อร่อยทานเพลิน</span>
+              <span lang="en">Golden french fries crispy on the outside, fluffy inside. Served hot with chili sauce, ketchup, and mayonnaise.</span>
             </p>
             <div class="border-t border-cafe-100 pt-4 flex items-center justify-between text-xs text-cafe-500">
-              <span><i class="fa-solid fa-face-laugh-beam mr-1.5 text-yellow-500"></i>อร่อยเคี้ยวเพลิน</span>
-              <span><i class="fa-regular fa-clock mr-1"></i> 4-6 นาที</span>
+              <span>
+                <span lang="th"><i class="fa-solid fa-face-laugh-beam mr-1.5 text-yellow-500"></i>อร่อยเคี้ยวเพลิน</span>
+                <span lang="en"><i class="fa-solid fa-face-laugh-beam mr-1.5 text-yellow-500"></i>Tasty & Addictive</span>
+              </span>
+              <span>
+                <span lang="th"><i class="fa-regular fa-clock mr-1"></i> 4-6 นาที</span>
+                <span lang="en"><i class="fa-regular fa-clock mr-1"></i> 4-6 mins</span>
+              </span>
             </div>
           </div>
         </div>
@@ -399,15 +546,25 @@
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="text-xl font-bold text-cafe-900 font-kanit">นมชมพูเย็นสูตรเปรม</h3>
+              <h3 class="text-xl font-bold text-cafe-900 font-kanit">
+                <span lang="th">นมชมพูเย็นสูตรเปรม</span>
+                <span lang="en">Prem Iced Pink Milk</span>
+              </h3>
               <span class="text-xl font-bold text-cafe-800">35.-</span>
             </div>
             <p class="text-cafe-500 text-sm font-light leading-relaxed mb-6">
-              นมสดแท้ผสมน้ำหวานกลิ่นสละ หอมมันกลมกล่อมชื่นใจ เสิร์ฟในแก้วโหลเปรมสุดเก๋เป็นเอกลักษณ์
+              <span lang="th">นมสดแท้ผสมน้ำหวานกลิ่นสละ หอมมันกลมกล่อมชื่นใจ เสิร์ฟในแก้วโหลเปรมสุดเก๋เป็นเอกลักษณ์</span>
+              <span lang="en">Real fresh milk mixed with sweet snake fruit syrup (sala flavor). Rich, fragrant, and served in a signature jar.</span>
             </p>
             <div class="border-t border-cafe-100 pt-4 flex items-center justify-between text-xs text-cafe-500">
-              <span><i class="fa-solid fa-glass-water mr-1.5 text-pink-400"></i>นมสดแท้หอมละมุน</span>
-              <span><i class="fa-regular fa-clock mr-1"></i> 2-3 นาที</span>
+              <span>
+                <span lang="th"><i class="fa-solid fa-glass-water mr-1.5 text-pink-400"></i>นมสดแท้หอมละมุน</span>
+                <span lang="en"><i class="fa-solid fa-glass-water mr-1.5 text-pink-400"></i>100% Real Fresh Milk</span>
+              </span>
+              <span>
+                <span lang="th"><i class="fa-regular fa-clock mr-1"></i> 2-3 นาที</span>
+                <span lang="en"><i class="fa-regular fa-clock mr-1"></i> 2-3 mins</span>
+              </span>
             </div>
           </div>
         </div>
@@ -419,15 +576,25 @@
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-3">
-              <h3 class="text-xl font-bold text-cafe-900 font-kanit">ปังปิ้งราดช็อกโกแลต</h3>
+              <h3 class="text-xl font-bold text-cafe-900 font-kanit">
+                <span lang="th">ปังปิ้งราดช็อกโกแลต</span>
+                <span lang="en">Chocolate Drizzled Toast</span>
+              </h3>
               <span class="text-xl font-bold text-cafe-800">30.-</span>
             </div>
             <p class="text-cafe-500 text-sm font-light leading-relaxed mb-6">
-              ขนมปังปิ้งเตาถ่านกรอบนอกนุ่มใน ทาเนยร้อนๆ ราดซอสช็อกโกแลตเข้มข้นลายตารางสวยงาม
+              <span lang="th">ขนมปังปิ้งเตาถ่านกรอบนอกนุ่มใน ทาเนยร้อนๆ ราดซอสช็อกโกแลตเข้มข้นลายตารางสวยงาม</span>
+              <span lang="en">Charcoal-grilled toast crisp outside, soft inside. Slathered with warm butter and drizzled with rich chocolate sauce.</span>
             </p>
             <div class="border-t border-cafe-100 pt-4 flex items-center justify-between text-xs text-cafe-500">
-              <span><i class="fa-solid fa-cookie-bite mr-1.5 text-amber-800"></i>ซอสเข้มสะใจ</span>
-              <span><i class="fa-regular fa-clock mr-1"></i> 3-5 นาที</span>
+              <span>
+                <span lang="th"><i class="fa-solid fa-cookie-bite mr-1.5 text-amber-800"></i>ซอสเข้มสะใจ</span>
+                <span lang="en"><i class="fa-solid fa-cookie-bite mr-1.5 text-amber-800"></i>Rich Chocolate Glaze</span>
+              </span>
+              <span>
+                <span lang="th"><i class="fa-regular fa-clock mr-1"></i> 3-5 นาที</span>
+                <span lang="en"><i class="fa-regular fa-clock mr-1"></i> 3-5 mins</span>
+              </span>
             </div>
           </div>
         </div>
@@ -445,10 +612,14 @@
         <div class="space-y-8">
           <div>
             <span class="text-cafe-500 font-semibold tracking-wider uppercase text-sm block mb-2">Find Us</span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-cafe-900 font-kanit mb-4">ติดต่อเรา & ที่ตั้งร้าน</h2>
+            <h2 class="text-3xl sm:text-4xl font-bold text-cafe-900 font-kanit mb-4">
+              <span lang="th">ติดต่อเรา & ที่ตั้งร้าน</span>
+              <span lang="en">Contact Us & Location</span>
+            </h2>
             <div class="h-1 w-16 bg-cafe-500 rounded-full mb-6"></div>
             <p class="text-cafe-500/80 font-light">
-              แวะมาเติมพลังความหวานอร่อยกันได้ทุกวัน ทางร้านยินดีต้อนรับ มีที่จอดรถสะดวกสบาย หรือสั่งเดลิเวอรี่ส่งตรงถึงบ้านคุณก็ได้เช่นกัน
+              <span lang="th">แวะมาเติมพลังความหวานอร่อยกันได้ทุกวัน ทางร้านยินดีต้อนรับ มีที่จอดรถสะดวกสบาย หรือสั่งเดลิเวอรี่ส่งตรงถึงบ้านคุณก็ได้เช่นกัน</span>
+              <span lang="en">Come fill your day with sweetness. Warm welcome, ample parking, or order delivery straight to your door.</span>
             </p>
           </div>
 
@@ -459,8 +630,14 @@
                 <i class="fa-solid fa-location-dot text-xl w-6 text-center"></i>
               </div>
               <div>
-                <h4 class="font-semibold text-cafe-900 font-kanit">ที่ตั้งร้าน</h4>
-                <p class="text-sm mt-0.5">ตรงข้ามมหาวิทยาลัยราชภัฏบุรีรัมย์ ถนนจิระ ตำบลในเมือง อำเภอเมืองบุรีรัมย์ จังหวัดบุรีรัมย์ 31000</p>
+                <h4 class="font-semibold text-cafe-900 font-kanit">
+                  <span lang="th">ที่ตั้งร้าน</span>
+                  <span lang="en">Our Location</span>
+                </h4>
+                <p class="text-sm mt-0.5">
+                  <span lang="th">ตรงข้ามมหาวิทยาลัยราชภัฏบุรีรัมย์ ถนนจิระ ตำบลในเมือง อำเภอเมืองบุรีรัมย์ จังหวัดบุรีรัมย์ 31000</span>
+                  <span lang="en">Opposite Buriram Rajabhat University, Jira Road, Nai Mueang, Mueang Buriram District, Buriram 31000</span>
+                </p>
               </div>
             </div>
 
@@ -469,8 +646,14 @@
                 <i class="fa-solid fa-clock text-xl w-6 text-center"></i>
               </div>
               <div>
-                <h4 class="font-semibold text-cafe-900 font-kanit">เวลาเปิด - ปิด</h4>
-                <p class="text-sm mt-0.5">เปิดให้บริการทุกวัน ตั้งแต่เวลา <strong class="text-cafe-900">16:00 น. - 23:00 น.</strong></p>
+                <h4 class="font-semibold text-cafe-900 font-kanit">
+                  <span lang="th">เวลาเปิด - ปิด</span>
+                  <span lang="en">Opening Hours</span>
+                </h4>
+                <p class="text-sm mt-0.5">
+                  <span lang="th">เปิดให้บริการทุกวัน ตั้งแต่เวลา <strong class="text-cafe-900">16:00 น. - 23:00 น.</strong></span>
+                  <span lang="en">Open daily from <strong class="text-cafe-900">4:00 PM - 11:00 PM</strong></span>
+                </p>
               </div>
             </div>
 
@@ -479,7 +662,10 @@
                 <i class="fa-solid fa-phone text-xl w-6 text-center"></i>
               </div>
               <div>
-                <h4 class="font-semibold text-cafe-900 font-kanit">เบอร์โทรศัพท์</h4>
+                <h4 class="font-semibold text-cafe-900 font-kanit">
+                  <span lang="th">เบอร์โทรศัพท์</span>
+                  <span lang="en">Phone Number</span>
+                </h4>
                 <p class="text-sm mt-0.5"><a href="tel:0853373537" class="hover:underline hover:text-cafe-500">085-337-3537</a></p>
               </div>
             </div>
@@ -489,7 +675,10 @@
                 <i class="fa-solid fa-share-nodes text-xl w-6 text-center"></i>
               </div>
               <div>
-                <h4 class="font-semibold text-cafe-900 font-kanit">ช่องทางโซเชียลมีเดีย</h4>
+                <h4 class="font-semibold text-cafe-900 font-kanit">
+                  <span lang="th">ช่องทางโซเชียลมีเดีย</span>
+                  <span lang="en">Social Media</span>
+                </h4>
                 <div class="flex items-center space-x-4 mt-2">
                   <a href="#" class="text-2xl hover:text-[#1877F2] transition-colors" aria-label="Facebook Page"><i class="fa-brands fa-facebook"></i></a>
                   <a href="#" class="text-2xl hover:text-[#06C755] transition-colors" aria-label="Line Account"><i class="fa-brands fa-line"></i></a>
@@ -525,17 +714,22 @@
       <!-- Logo/Identity inside Footer -->
       <div class="flex items-center justify-center space-x-2.5">
         <img src="logo.png" alt="เปรม นมสด Logo" class="h-10 w-10 rounded-full object-cover">
-        <span class="text-white text-lg font-bold font-kanit">เปรม นมสด</span>
+        <span class="text-white text-lg font-bold font-kanit">
+          <span lang="th">เปรม นมสด</span>
+          <span lang="en">Prem Nomsod</span>
+        </span>
       </div>
       
       <p class="text-sm font-light max-w-md mx-auto leading-relaxed">
-        คัดสรรสิ่งดีๆ ต้มสดใหม่ ปิ้งหอมกรุ่น เพื่อความสุขในทุกๆ แก้วของคุณ
+        <span lang="th">คัดสรรสิ่งดีๆ ต้มสดใหม่ ปิ้งหอมกรุ่น เพื่อความสุขในทุกๆ แก้วของคุณ</span>
+        <span lang="en">Selected finest ingredients, freshly boiled milk, charcoal-grilled toast, for happiness in your every cup.</span>
       </p>
 
       <div class="h-[1px] w-1/4 bg-cafe-800 mx-auto"></div>
 
       <p class="text-xs font-light tracking-wider">
-        Copyright &copy; 2026 เปรม นมสด. All rights reserved.
+        <span lang="th">สงวนลิขสิทธิ์ &copy; 2026 เปรม นมสด. All rights reserved.</span>
+        <span lang="en">Copyright &copy; 2026 Prem Nomsod. All rights reserved.</span>
       </p>
     </div>
   </footer>
@@ -600,6 +794,62 @@
         card.classList.remove('hidden');
       });
     });
+
+    // Language Switcher Logic
+    function setLanguage(lang) {
+      const body = document.body;
+      const thBtnDesktop = document.getElementById('lang-btn-th');
+      const enBtnDesktop = document.getElementById('lang-btn-en');
+      const thBtnMobile = document.getElementById('lang-btn-mobile-th');
+      const enBtnMobile = document.getElementById('lang-btn-mobile-en');
+      const searchInput = document.getElementById('menu-search-input');
+
+      const activeClass = ['bg-cafe-500', 'text-white', 'shadow-sm'];
+      const inactiveClass = ['text-cafe-600', 'hover:text-cafe-900'];
+
+      if (lang === 'en') {
+        body.classList.add('lang-en-active');
+        if (searchInput) searchInput.placeholder = 'Search menu...';
+        
+        // Update Desktop Buttons
+        if (thBtnDesktop) thBtnDesktop.classList.remove(...activeClass);
+        if (thBtnDesktop) thBtnDesktop.classList.add(...inactiveClass);
+        if (enBtnDesktop) enBtnDesktop.classList.remove(...inactiveClass);
+        if (enBtnDesktop) enBtnDesktop.classList.add(...activeClass);
+        
+        // Update Mobile Buttons
+        if (thBtnMobile) thBtnMobile.classList.remove(...activeClass);
+        if (thBtnMobile) thBtnMobile.classList.add(...inactiveClass);
+        if (enBtnMobile) enBtnMobile.classList.remove(...inactiveClass);
+        if (enBtnMobile) enBtnMobile.classList.add(...activeClass);
+      } else {
+        body.classList.remove('lang-en-active');
+        if (searchInput) searchInput.placeholder = 'ค้นหาเมนูอาหาร...';
+        
+        // Update Desktop Buttons
+        if (enBtnDesktop) enBtnDesktop.classList.remove(...activeClass);
+        if (enBtnDesktop) enBtnDesktop.classList.add(...inactiveClass);
+        if (thBtnDesktop) thBtnDesktop.classList.remove(...inactiveClass);
+        if (thBtnDesktop) thBtnDesktop.classList.add(...activeClass);
+        
+        // Update Mobile Buttons
+        if (enBtnMobile) enBtnMobile.classList.remove(...activeClass);
+        if (enBtnMobile) enBtnMobile.classList.add(...inactiveClass);
+        if (thBtnMobile) thBtnMobile.classList.remove(...inactiveClass);
+        if (thBtnMobile) thBtnMobile.classList.add(...activeClass);
+      }
+    }
+
+    // Attach listeners to both desktop and mobile buttons
+    const btnTh = document.getElementById('lang-btn-th');
+    const btnEn = document.getElementById('lang-btn-en');
+    if (btnTh) btnTh.addEventListener('click', () => setLanguage('th'));
+    if (btnEn) btnEn.addEventListener('click', () => setLanguage('en'));
+    
+    const mbTh = document.getElementById('lang-btn-mobile-th');
+    const mbEn = document.getElementById('lang-btn-mobile-en');
+    if (mbTh) mbTh.addEventListener('click', () => setLanguage('th'));
+    if (mbEn) mbEn.addEventListener('click', () => setLanguage('en'));
   </script>
 </body>
 </html>
